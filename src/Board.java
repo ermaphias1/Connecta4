@@ -55,7 +55,7 @@ public class Board {
                              ganado=true;
                              return ganado;
                          }
-                         j=k;
+                         //j=k;
                          k++;
                      }
                      contador=0;
@@ -73,13 +73,13 @@ public class Board {
             for (int j = 0; j <columnas  && !ganado; j++) {
                 if(matriz[i][j].equals("@")){
                     int k=i;
-                    while (k<filas &&  "@".equals(matriz[k][i])) {
+                    while (k<filas &&  "@".equals(matriz[k][j])) {
                         contador++;
                         if (contador==3){
                             ganado=true;
                             return ganado;
                         }
-                        i=k;
+                        //i=k;
                         k++;
                     }
                     contador=0;
@@ -88,5 +88,31 @@ public class Board {
         }
         return ganado;
     }
+
+    public boolean checkOblicuo(){
+        boolean ganado=false;
+        int contador=1;
+        for (int i = 0; i <filas && !ganado; i++) {
+            for (int j = 0; j <columnas  && !ganado; j++) {
+                if(matriz[i][j].equals("@")){
+                    int k=i;
+                    int l=j;
+                    while (k<filas-1 && l<columnas-1 &&  "@".equals(matriz[k+1][l+1])) {
+                        contador++;
+                        if (contador==3){
+                            ganado=true;
+                            return ganado;
+                        }
+
+                        l++;
+                        k++;
+                    }
+                    contador=1;
+                }
+            }
+        }
+        return ganado;
+    }
+
     }
 
