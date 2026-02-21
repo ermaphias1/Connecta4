@@ -16,14 +16,7 @@ public class Game {
         Board tabla=new Board();
         tabla.printBoard();
 
-        /*while(true){
-            if (turno%2==0){
-                tabla.dropToken(numero);
-            }else {
-                tabla.dropToken(numero);
 
-            }
-        }*/
 
     }
 }

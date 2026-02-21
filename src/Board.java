@@ -34,14 +34,59 @@ public class Board {
                 }
             }
         return false;
-        }
-
+    }
 
         public void clearScreen() {
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 10; i++) {
             System.out.println();
         }
     }
 
+     public boolean checkHorizontal(){
+         boolean ganado=false;
+         int contador=0;
+         for (int i = 0; i <filas && !ganado; i++) {
+             for (int j = 0; j <columnas  && !ganado; j++) {
+                 if(matriz[i][j].equals("@")){
+                     int k=j;
+                     while (k<columnas &&  "@".equals(matriz[i][k])) {
+                         contador++;
+                         if (contador==3){
+                             ganado=true;
+                             return ganado;
+                         }
+                         j=k;
+                         k++;
+                     }
+                     contador=0;
+                 }
+             }
+         }
+           return ganado;
+            }
+
+
+    public boolean checkVertical(){
+        boolean ganado=false;
+        int contador=0;
+        for (int i = 0; i <filas && !ganado; i++) {
+            for (int j = 0; j <columnas  && !ganado; j++) {
+                if(matriz[i][j].equals("@")){
+                    int k=i;
+                    while (k<filas &&  "@".equals(matriz[k][i])) {
+                        contador++;
+                        if (contador==3){
+                            ganado=true;
+                            return ganado;
+                        }
+                        i=k;
+                        k++;
+                    }
+                    contador=0;
+                }
+            }
+        }
+        return ganado;
+    }
     }
 

@@ -6,9 +6,11 @@ public class Player {
         this.nombre=nombre;
         this.ficha=ficha;
     }
+
     public String getNombre() {
         return nombre;
     }
+
     public String getFicha() {
         return ficha;
     }
